@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:news_reader/DetailPage.dart';
 
-import 'articles.dart';
+import 'articles_local.dart';
 
 // getting new sources: https://newsapi.org/v2/top-headlines/sources?category=general&apiKey=apiKey&language=en
 // getting news: https://newsapi.org/v2/everything?sources=fox-news&from=2026-06-27&sortBy=popularity&pageSize=20&apiKey=apikey&to=2026-06-27
@@ -17,7 +17,8 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final List<String> categories = const [
     "General",
-    "Science and Tech",
+    "Science",
+    "Technology"
     "Sports",
     "Business",
   ];
@@ -31,7 +32,7 @@ class _HomePageState extends State<HomePage> {
   String selectedCategory = "General";
   bool loading = false;
   String? error;
-  List<Article> articles = [];
+  List<ArticleLocal> articles = [];
 
   @override
   void initState() {
@@ -49,7 +50,7 @@ class _HomePageState extends State<HomePage> {
 
     try {
       setState(() {
-        articles = allArticles;
+        articles = allArticleLocals;
       });
     } catch (e) {
       setState(() {

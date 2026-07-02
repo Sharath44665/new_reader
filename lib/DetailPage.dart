@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:news_reader/articles.dart';
+import 'package:news_reader/articles_local.dart';
 
 class Detailpage extends StatelessWidget {
-  final Article article;
+  final ArticleLocal article;
 
   const Detailpage({super.key, required this.article});
 
@@ -15,7 +15,7 @@ class Detailpage extends StatelessWidget {
     final authorText = article.author ?? "";
 
     return Scaffold(
-      appBar: AppBar(title: Text(article.title ?? "Article")),
+      appBar: AppBar(title: Text(article.title ?? "ArticleLocal")),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
