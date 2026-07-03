@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:news_reader/config.dart';
@@ -18,7 +19,10 @@ class NewsService {
     int pageSize = 20,
   }) async {
     final String apiCategory = mapCategory(category);
-    final uri = Uri.parse("${AppConfig.baseUrl}/top-headlines?category=$apiCategory&language=en&apiKey=${AppConfig().apiKey}&pageSize=$pageSize");
+    final appConfig = AppConfig();
+    final myKey = await appConfig.apiKey;
+    final uri = Uri.parse("${AppConfig.baseUrl}/top-headlines?category=$apiCategory&language=en&apiKey=$myKey&pageSize=$pageSize");
+    // print("url---: $uri");
     final res = await clientEnd.get(uri);
 
     if (res.statusCode != 200){

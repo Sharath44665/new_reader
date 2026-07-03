@@ -1,8 +1,9 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:news_reader/DetailPage.dart';
+import 'package:news_reader/models/article.dart';
+import 'package:news_reader/services/news_service.dart';
 
-import 'articles_local.dart';
+// import 'articles_local.dart';
 
 // getting new sources: https://newsapi.org/v2/top-headlines/sources?category=general&apiKey=apiKey&language=en
 // getting news: https://newsapi.org/v2/everything?sources=fox-news&from=2026-06-27&sortBy=popularity&pageSize=20&apiKey=apikey&to=2026-06-27
@@ -15,10 +16,11 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final NewsService newsService = NewsService();
   final List<String> categories = const [
     "General",
     "Science",
-    "Technology"
+    "Technology",
     "Sports",
     "Business",
   ];
@@ -26,13 +28,14 @@ class _HomePageState extends State<HomePage> {
   final List<Icon> iconCategories = const [
     Icon(Icons.newspaper),
     Icon(Icons.science),
+    Icon(Icons.computer),
     Icon(Icons.sports_soccer),
     Icon(Icons.business),
   ];
   String selectedCategory = "General";
   bool loading = false;
   String? error;
-  List<ArticleLocal> articles = [];
+  List<Article> articles = [];
 
   @override
   void initState() {
@@ -49,8 +52,9 @@ class _HomePageState extends State<HomePage> {
     });
 
     try {
+      final res = await newsService.fetchTopHeadlines(category: selectedCategory);
       setState(() {
-        articles = allArticleLocals;
+        articles = res.articles;
       });
     } catch (e) {
       setState(() {
@@ -88,6 +92,7 @@ class _HomePageState extends State<HomePage> {
                       if (selected) return;
                       setState(() {
                         selectedCategory = c;
+                        beginLoad();
                       });
                     },
                   );
@@ -123,14 +128,15 @@ class _HomePageState extends State<HomePage> {
                           overflow: TextOverflow.ellipsis,
                         ),
                         subtitle: Text(
-                          a.source.name ?? "",
+                          a.sourceName ?? "",
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                         onTap: () {
                           Navigator.of(context).push(
-                              MaterialPageRoute(
-                                  builder: (_) => Detailpage(article: a,))
+                            MaterialPageRoute(
+                              builder: (_) => Detailpage(article: a),
+                            ),
                           );
                         },
                       );
@@ -161,8 +167,7 @@ Widget buildThumb(String? url) {
       width: 44,
       height: 44,
       fit: BoxFit.cover,
-      errorBuilder: (_, _, _) =>
-      const SizedBox(
+      errorBuilder: (_, _, _) => const SizedBox(
         height: 44,
         width: 44,
         child: Icon(Icons.image_not_supported),

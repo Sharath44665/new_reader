@@ -2,16 +2,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:news_reader/articles_local.dart';
+import 'package:news_reader/models/article.dart';
 
 class Detailpage extends StatelessWidget {
-  final ArticleLocal article;
+  final Article article;
 
   const Detailpage({super.key, required this.article});
 
   @override
   Widget build(BuildContext context) {
     final String dateText = article.publishedAt ?? "";
-    final sourceText = article.source.name ?? "";
+    final sourceText = article.sourceName ?? "";
     final authorText = article.author ?? "";
 
     return Scaffold(
@@ -19,7 +20,7 @@ class Detailpage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          if (article.urlToImage != null && article.urlToImage.isNotEmpty)
+          if (article.urlToImage != null && article.urlToImage!.isNotEmpty)
             ClipRRect(
               borderRadius: BorderRadiusGeometry.circular(12),
               child: Image.network(
